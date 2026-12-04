@@ -110,7 +110,7 @@ FROM compared
 ORDER BY month;
 
  --h) Which acquisition channels are gaining or losing users each month?
-with months(month) AS (
+WITH RECURSIVE months(month) AS (
     SELECT MIN(strftime('%Y-%m', signup_date))
     FROM users
 
